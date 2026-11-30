@@ -1,0 +1,43 @@
+name: 導入・研修の相談
+description: 発注者向け検収キットや ai-audit を組織で使うための相談（非公開の連絡方法をご案内します）
+title: "[相談] "
+labels: ["consultation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        この Issue は誰でも読めます。**社名、案件名、氏名、メールアドレス、電話番号などは書かないでください。**
+        相談の種類だけを書いていただければ、非公開の連絡方法をこちらからご案内します。お受けできるかどうかは、内容を伺ったうえで検討します。
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 相談の種類
+      options:
+        - 検収キットを自社の契約書・手順に合わせたい
+        - 検収担当者向けの説明・研修を相談したい
+        - 開発側で ai-audit を導入したい
+        - その他
+    validations:
+      required: true
+  - type: dropdown
+    id: side
+    attributes:
+      label: お立場
+      options:
+        - 発注する側（発注部門、情報システム部門など）
+        - 開発する側
+        - その他
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: 相談したいことの概要（任意）
+      description: 一般的な言葉で、1〜2行で十分です。組織や案件が特定できる情報は書かないでください。
+  - type: checkboxes
+    id: boundary
+    attributes:
+      label: 確認
+      options:
+        - label: 社名、案件名、個人を特定できる情報、連絡先を書いていません
+          required: true
