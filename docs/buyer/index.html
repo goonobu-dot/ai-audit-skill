@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="生成AIを使って作られたシステムを、発注者が何を見て検収するかをまとめた無料のキット。契約に入れる条項例、検収チェック表、未検証事項の台帳。">
+  <title>AIが作ったシステムの検収キット（発注者向け） — ai-audit</title>
+  <link rel="stylesheet" href="../assets/client-security-assurance.css">
+  <link rel="stylesheet" href="../assets/buyer.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">本文へ移動</a>
+
+  <header class="hero">
+    <nav class="topbar" aria-label="資料ナビゲーション">
+      <a class="brand" href="../index.html">ai-audit</a>
+      <div class="top-links">
+        <a href="#kit">3つの道具</a>
+        <a href="#checklist">検収チェック表</a>
+        <a href="#clauses">条項例</a>
+        <a href="https://github.com/goonobu-dot/ai-audit-skill">GitHub</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">発注者向け｜無料・登録不要</p>
+        <h1 class="buyer-title">AIが作ったシステムを、<br>何を見て検収するか</h1>
+        <p class="lead">開発を頼んだ相手が生成AIを使っていても、検収するのは発注者です。契約に入れる条項例、検収で確かめる項目の表、確かめていないことを開示させる台帳の3つを、そのまま使える形で配っています。</p>
+        <div class="hero-actions no-print">
+          <a class="button primary" href="#kit">3つの道具を見る</a>
+          <button class="button" type="button" onclick="window.print()">印刷・PDF保存</button>
+        </div>
+      </div>
+      <aside class="hero-summary" aria-label="このキットの中身">
+        <p class="summary-label">このキットに入っているもの</p>
+        <ul class="check-list">
+          <li>契約・仕様書に入れる条項例（8項）</li>
+          <li>検収チェック表（23項目、Excelで開けるCSV）</li>
+          <li>未検証事項の台帳（記入例つき）</li>
+          <li>使い方の手順と、よくある質問</li>
+        </ul>
+      </aside>
+    </div>
+    <div class="status-row" aria-label="使う場面">
+      <span>発注・開発の前</span><span>検査仕様書の作成</span><span>納品・検収</span><span>納品後の変更</span>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="boundary" aria-labelledby="boundary-title">
+      <div class="boundary-mark" aria-hidden="true">!</div>
+      <div>
+        <h2 id="boundary-title">最初にお読みください</h2>
+        <p>このキットは、検収で何を求め、何を確かめるかを整理するための道具です。<strong>システムが安全であることを保証するものではなく、法的な助言でもなく、第三者監査の代わりにもなりません。</strong>条項を契約に採用するときは、法務担当者または専門家に確認してください。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="why-title">
+      <div class="section-heading">
+        <p class="kicker">なぜ発注者が知っておくべきか</p>
+        <h2 id="why-title">検査の物差しを作るのは、発注者です</h2>
+        <p>経済産業省・IPAのモデル契約書（〈第二版〉R1、受託開発版）の検収の考え方と、AIを使った開発で起きやすいことを並べると、発注者の手元に確認項目が必要な理由が見えてきます。</p>
+      </div>
+      <div class="value-grid">
+        <article class="value-card">
+          <span class="card-number">01｜第27条</span>
+          <h3>検査仕様書は、原則として発注者が中心に作る</h3>
+          <p>何を試し、何を合格とするかの物差しは、発注者が中心となって作り、開発者と協議して確定する考え方です。AI特有の確認項目を知らなければ、物差しから抜け落ちます。</p>
+        </article>
+        <article class="value-card">
+          <span class="card-number">02｜第28条</span>
+          <h3>期間内に理由を示さないと、合格とみなされる</h3>
+          <p>検査期間内に具体的な理由を書面で示さなければ、合格とみなされる仕組みです。何を確かめるかを先に決めておかないと、確認が間に合いません。</p>
+        </article>
+        <article class="value-card">
+          <span class="card-number">03｜AI特有</span>
+          <h3>「動いた」だけでは気づけない問題がある</h3>
+          <p>頼んでいない通信や機能が足されても、システムは普通に動きます。作るものと試験を同じAIが書くと、試験が作ったものに合わせたものになりやすくなります。</p>
+        </article>
+      </div>
+      <p class="caption" style="color: var(--ink-soft)">条番号は「情報システム・モデル取引・契約書（受託開発（一部企画を含む）、保守運用）〈第二版〉R1」（2025年4月）の受託開発版。2026年8月に原文で確認しました。お使いの契約書の条番号とは異なる場合があります。</p>
+    </section>
+
+    <section class="section" id="kit" aria-labelledby="kit-title">
+      <div class="section-heading">
+        <p class="kicker">3つの道具</p>
+        <h2 id="kit-title">そのまま使える形で配っています</h2>
+        <p>ダウンロードは無料で、登録も要りません。CSVはExcelでそのまま開けます。自社の様式に合わせて自由に書き換えてください（MITライセンス）。</p>
+      </div>
+      <div class="kit-grid">
+        <article class="kit-card">
+          <span class="card-number">道具1｜契約・仕様書</span>
+          <h3>検収条件の条項例</h3>
+          <p>生成AIの利用申告、禁止事項の試験、納品時の提出物、未検証事項の開示、本番環境の分離など8項。個別契約の特記事項や仕様書に貼り付けて使います。</p>
+          <p class="file-meta">テキスト形式（.txt）</p>
+          <a class="button" href="acceptance-clauses.txt" download>条項例をダウンロード</a>
+        </article>
+        <article class="kit-card">
+          <span class="card-number">道具2｜検査仕様書の別紙</span>
+          <h3>検収チェック表</h3>
+          <p>開発前・納品時・納品後の23項目。項目ごとに「なぜAIの開発で特に要るか」と「開発者に出してもらう証拠」を書いてあります。必要な項目を選んで検査仕様書に入れます。</p>
+          <p class="file-meta">CSV形式（Excelで開けます）</p>
+          <a class="button" href="acceptance-checklist.csv" download>チェック表をダウンロード</a>
+        </article>
+        <article class="kit-card">
+          <span class="card-number">道具3｜納品時に提出させる</span>
+          <h3>未検証事項の台帳</h3>
+          <p>開発者が「確かめていないこと」を、理由と影響とともに書き出す様式です。発注者はそれぞれを受け入れるかどうか判断し、記録します。</p>
+          <p class="file-meta">CSV形式（記入例1行つき）</p>
+          <a class="button" href="unverified-ledger.csv" download>台帳をダウンロード</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="flow-title">
+      <div class="section-heading">
+        <p class="kicker">使い方</p>
+        <h2 id="flow-title">4つの場面で使います</h2>
+        <p>小さな案件では、チェック表の「必須」から必要なものだけを選べば十分です。</p>
+      </div>
+      <ol class="process">
+        <li>
+          <span class="step">1</span>
+          <div><h3>発注の前：条項例を契約・仕様書に入れる</h3><p>生成AIの利用申告と、納品時に出してもらう資料を、見積もりの前に伝えます。後から求めると追加費用になりやすいためです。</p></div>
+          <span class="owner client-owner">発注者</span>
+        </li>
+        <li>
+          <span class="step">2</span>
+          <div><h3>開発の前：チェック表から項目を選び、検査仕様書を確定する</h3><p>システムの重要度（チェック表A2）を決めてから項目を選びます。禁止事項は番号を付けて合意します。</p></div>
+          <span class="owner">双方</span>
+        </li>
+        <li>
+          <span class="step">3</span>
+          <div><h3>納品のとき：証拠と台帳を受け取り、判断して記録する</h3><p>要約ではなく、試験の元の記録を確かめます。台帳の重大な項目は、受け入れるかどうかを一つずつ判断して残します。</p></div>
+          <span class="owner client-owner">発注者</span>
+        </li>
+        <li>
+          <span class="step">4</span>
+          <div><h3>納品の後：変更のたびに、変えた範囲の証拠を出し直してもらう</h3><p>前回の確認結果は、変更後のものには当てはまりません。</p></div>
+          <span class="owner developer-owner">受注者</span>
+        </li>
+      </ol>
+    </section>
+
+    <section class="section" id="checklist" aria-labelledby="checklist-title">
+      <div class="section-heading">
+        <p class="kicker">道具2の中身</p>
+        <h2 id="checklist-title">検収チェック表</h2>
+        <p>ダウンロードしたCSVには、結果・確認日・確認者・メモの記入欄もあります。点数や合格率は付けません。重大な項目が一つでも不合格なら、ほかが全部合格でも受け入れない判断がありうるためです。</p>
+      </div>
+      <div class="table-tools no-print">
+        <label><input type="checkbox" id="must-only"> 必須だけを表示</label>
+        <span class="table-count" id="table-count" aria-live="polite"></span>
+      </div>
+      <div class="table-wrap light-table" id="checklist-table">
+        <noscript><p class="load-error">表の表示にはJavaScriptが必要です。<a href="acceptance-checklist.csv">チェック表（CSV）</a>を直接ダウンロードしてください。</p></noscript>
+      </div>
+      <p class="caption" style="color: var(--ink-soft)">この表は、ダウンロード用の acceptance-checklist.csv をそのまま読み込んで表示しています。「参照ID」は、開発側が使う <a href="../index.html">ai-audit の監査基準</a>の項目番号です。開発者が ai-audit を使っている場合、提出される報告書の該当箇所を探すのに使えます。</p>
+    </section>
+
+    <section class="section" id="clauses" aria-labelledby="clauses-title">
+      <div class="section-heading">
+        <p class="kicker">道具1の中身</p>
+        <h2 id="clauses-title">検収条件の条項例</h2>
+        <p>「発注者」「受注者」は、お使いの契約書の呼び方（ユーザ／ベンダ、甲／乙など）に置き換えてください。</p>
+      </div>
+      <div class="clause-box">
+        <button class="copy-button no-print" type="button" id="copy-clauses">全文をコピー</button>
+        <pre class="clause-text" id="clause-text" tabindex="0" aria-label="条項例の全文">読み込み中…</pre>
+      </div>
+    </section>
+
+    <section class="section" id="ledger" aria-labelledby="ledger-title">
+      <div class="section-heading">
+        <p class="kicker">道具3の中身</p>
+        <h2 id="ledger-title">未検証事項の台帳</h2>
+        <p>報告書に書かれていないことは、「問題がない」のではなく「確かめていない」のかもしれません。この台帳は、その区別を開発者に書き出してもらうための様式です。</p>
+      </div>
+      <ul class="ledger-cols">
+        <li><strong>確かめていないこと</strong><span>例：多くの人が同時に使ったときの応答の速さ</span></li>
+        <li><strong>関係するチェック表の番号</strong><span>例：B3</span></li>
+        <li><strong>確かめなかった理由</strong><span>例：本番と同じ規模の負荷をかけられる試験環境がなかった</span></li>
+        <li><strong>起きうる影響</strong><span>例：利用が集中する時間帯に画面が遅くなる可能性</span></li>
+        <li><strong>重大度</strong><span>重大／重要／軽微</span></li>
+        <li><strong>追加で必要な確認・担当・期限</strong><span>例：稼働後1か月で応答時間を測り、基準を超えたら報告</span></li>
+        <li><strong>発注者の判断</strong><span>受け入れる／条件付きで受け入れる／受け入れない</span></li>
+        <li><strong>判断した人・判断日</strong><span>判断の記録を残すことで、後から経緯を説明できます</span></li>
+      </ul>
+      <div class="note">
+        <strong>台帳が空のときこそ注意</strong>
+        <p>23項目すべてを確かめた案件はまれです。台帳が空で提出されたら、「本当にすべて確かめたか」を尋ねてください。条項例の第5項は、台帳に載っていない未確認の項目が後で見つかったときの扱いを定めています。</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="faq-title">
+      <div class="section-heading">
+        <p class="kicker">よくある質問</p>
+        <h2 id="faq-title">導入前によく聞かれること</h2>
+      </div>
+      <div class="faq-list">
+        <details>
+          <summary>開発者が「生成AIは使っていない」と言う場合も使えますか</summary>
+          <p>使えます。チェック表のほとんどの項目は、AIを使ったかどうかに関係なく検収で確かめるべきことです。AIを使うと起きやすくなる問題を、優先して書いているだけです。条項例の第1項で、利用の有無そのものを書面で申告してもらえます。</p>
+        </details>
+        <details>
+          <summary>23項目すべてを求めると、費用が上がりませんか</summary>
+          <p>上がる可能性があります。だからこそ、見積もりの前に伝えることを勧めています。小さな案件では、重要度「必須」の中から、システムの重要度（A2）に応じて選んでください。</p>
+        </details>
+        <details>
+          <summary>出てきた証拠を、自分では読み解けません</summary>
+          <p>証拠が「そろっているか」「日付と実施者が入っているか」「台帳の判断を記録したか」までは、専門知識がなくても確かめられます。中身の妥当性まで確かめる必要がある重要なシステムでは、セキュリティ診断の専門会社など第三者に依頼してください。このキットの証拠一式は、その依頼の材料として使えます。</p>
+        </details>
+        <details>
+          <summary>行政機関の調達でも使えますか</summary>
+          <p>参考にはなりますが、行政の基準そのものではありません。デジタル庁の「DS-920 行政の進化と革新のための生成AIの調達・利活用に係るガイドライン」（2026年6月）は、生成AIを組み込んだシステムの調達を対象としており、多様で独立したテスト手段や、受入テストの検証結果の開示などに触れています。このキットが扱う「生成AIを使って作られたシステムの検収」とは対象が異なるため、両方を確認してください。</p>
+        </details>
+        <details>
+          <summary>このキットの内容は、どこから来ていますか</summary>
+          <p>開発者向けの技術監査の手順「ai-audit」の監査基準を、発注者の言葉に直したものです。ai-audit は、ISO/IEC 25010、OWASP ASVS などの公開された標準を参照して作った独自基準で、認証や公式の適合評価ではありません。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta" aria-labelledby="cta-title">
+      <p class="kicker">開発者の方へ</p>
+      <h2 id="cta-title">提出する証拠一式は、ai-audit で作れます</h2>
+      <p>このキットが求める対応表・試験記録・未検証事項の台帳・ハッシュ値の一覧は、開発者向けの ai-audit がまとめて作成します。質問や改善の提案は GitHub の Issue で受け付けています（Issue は公開されるので、社名や案件の情報は書かないでください）。</p>
+      <div class="hero-actions no-print">
+        <a class="button primary" href="../index.html">ai-audit の詳細マニュアル</a>
+        <a class="button dark-button" href="https://github.com/goonobu-dot/ai-audit-skill/issues">質問・提案をする</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><span>ai-audit 発注者向け検収キット</span><span>2026年11月版</span><span>MITライセンス</span></div>
+    <p>本キットは検収の考え方と様式を示すもので、システムの安全性の保証、法的助言、第三者監査、認証のいずれでもありません。</p>
+  </footer>
+
+  <script>
+  (function () {
+    "use strict";
+
+    // RFC 4180 形式の CSV を配列に変換する（引用符内の改行・カンマ・二重引用符に対応）。
+    function parseCsv(text) {
+      if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+      var rows = [], row = [], field = "", i = 0, quoted = false;
+      while (i < text.length) {
+        var c = text[i];
+        if (quoted) {
+          if (c === '"' && text[i + 1] === '"') { field += '"'; i += 2; continue; }
+          if (c === '"') { quoted = false; i += 1; continue; }
+          field += c; i += 1; continue;
+        }
+        if (c === '"') { quoted = true; i += 1; continue; }
+        if (c === ",") { row.push(field); field = ""; i += 1; continue; }
+        if (c === "\r") { i += 1; continue; }
+        if (c === "\n") { row.push(field); rows.push(row); row = []; field = ""; i += 1; continue; }
+        field += c; i += 1;
+      }
+      if (field !== "" || row.length) { row.push(field); rows.push(row); }
+      return rows;
+    }
+
+    function el(tag, attrs, text) {
+      var node = document.createElement(tag);
+      if (attrs) Object.keys(attrs).forEach(function (k) { node.setAttribute(k, attrs[k]); });
+      if (text != null) node.textContent = text;
+      return node;
+    }
+
+    function showError(target, message, href, linkText) {
+      target.textContent = "";
+      var p = el("p", { "class": "load-error" }, message);
+      if (href) { p.appendChild(document.createTextNode(" ")); p.appendChild(el("a", { href: href }, linkText)); }
+      target.appendChild(p);
+    }
+
+    // 表示する列（CSV の見出し名）と、狭い画面で各セルの前に出す短い名前。
+    var COLUMNS = [
+      ["番号", "番号"], ["確認すること", "確認すること"], ["AIの開発で特に要る理由", "理由"],
+      ["開発者に出してもらう証拠", "証拠"], ["合格の目安", "合格の目安"], ["重要度", "重要度"]
+    ];
+
+    function renderChecklist(rows) {
+      var target = document.getElementById("checklist-table");
+      var header = rows[0];
+      var idx = {};
+      header.forEach(function (h, n) { idx[h] = n; });
+      var missing = COLUMNS.concat([["段階"], ["参照ID"]]).filter(function (c) { return !(c[0] in idx); });
+      if (missing.length) { showError(target, "チェック表の列が想定と違うため表示できません。", "acceptance-checklist.csv", "CSVを直接開く"); return; }
+
+      var table = el("table", { "aria-label": "検収チェック表" });
+      var thead = el("thead"), htr = el("tr");
+      COLUMNS.forEach(function (c) { htr.appendChild(el("th", { scope: "col" }, c[1])); });
+      thead.appendChild(htr); table.appendChild(thead);
+      var tbody = el("tbody"), lastStage = null;
+
+      rows.slice(1).forEach(function (r) {
+        if (r.length < header.length || !r[idx["番号"]]) return;
+        var stage = r[idx["段階"]];
+        if (stage !== lastStage) {
+          var str = el("tr", { "class": "stage-row" });
+          str.appendChild(el("td", { colspan: String(COLUMNS.length) }, stage));
+          tbody.appendChild(str); lastStage = stage;
+        }
+        var level = r[idx["重要度"]];
+        var tr = el("tr", { "data-level": level });
+        COLUMNS.forEach(function (c) {
+          var td = el("td", { "data-label": c[1] });
+          if (c[0] === "重要度") {
+            td.appendChild(el("span", { "class": "badge " + (level === "必須" ? "must" : "should") }, level));
+          } else if (c[0] === "確認すること") {
+            td.textContent = r[idx[c[0]]];
+            td.appendChild(el("span", { "class": "ref-id" }, "参照ID " + r[idx["参照ID"]]));
+          } else {
+            td.textContent = r[idx[c[0]]];
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      target.textContent = "";
+      target.appendChild(table);
+      updateFilter();
+    }
+
+    function updateFilter() {
+      var mustOnly = document.getElementById("must-only").checked;
+      var rows = document.querySelectorAll("#checklist-table tbody tr");
+      var shown = 0, total = 0;
+      // 項目の行を出し入れし、項目が1つも残らない段階の見出し行も隠す。
+      var currentStage = null, stageHasItems = false;
+      function closeStage() { if (currentStage) currentStage.hidden = !stageHasItems; }
+      rows.forEach(function (tr) {
+        if (tr.classList.contains("stage-row")) { closeStage(); currentStage = tr; stageHasItems = false; return; }
+        total += 1;
+        var visible = !mustOnly || tr.getAttribute("data-level") === "必須";
+        tr.hidden = !visible;
+        if (visible) { shown += 1; stageHasItems = true; }
+      });
+      closeStage();
+      document.getElementById("table-count").textContent = total ? ("全" + total + "項目中 " + shown + "項目を表示") : "";
+    }
+
+    document.getElementById("must-only").addEventListener("change", updateFilter);
+
+    fetch("acceptance-checklist.csv")
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+      .then(function (text) { renderChecklist(parseCsv(text)); })
+      .catch(function () {
+        showError(document.getElementById("checklist-table"), "チェック表を読み込めませんでした。", "acceptance-checklist.csv", "CSVを直接開く");
+      });
+
+    var clauseText = document.getElementById("clause-text");
+    fetch("acceptance-clauses.txt")
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.text(); })
+      .then(function (text) { clauseText.textContent = text.replace(/^\uFEFF/, ""); })
+      .catch(function () {
+        clauseText.textContent = "条項例を読み込めませんでした。ダウンロード用のファイル（acceptance-clauses.txt）を直接開いてください。";
+      });
+
+    var copyButton = document.getElementById("copy-clauses");
+    copyButton.addEventListener("click", function () {
+      var done = function (label) { copyButton.textContent = label; setTimeout(function () { copyButton.textContent = "全文をコピー"; }, 2500); };
+      // クリップボードの許可がない環境では、全文を選択して従来の方法でコピーする。
+      // それも使えなければ選択したままにし、利用者が自分でコピーできるようにする。
+      var fallback = function () {
+        var range = document.createRange();
+        range.selectNodeContents(clauseText);
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        done(ok ? "コピーしました" : "全文を選択しました");
+      };
+      if (!navigator.clipboard || !window.isSecureContext) { fallback(); return; }
+      navigator.clipboard.writeText(clauseText.textContent).then(function () { done("コピーしました"); }, fallback);
+    });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* 発注者向け検収キット（docs/buyer/）の追加部品。基本の色・余白は client-security-assurance.css に従う。 */
+
+/* 長い日本語の見出しを語の途中で折らない（auto-phrase 非対応のブラウザでは通常の折り返し）。 */
+.buyer-title { font-size: clamp(2rem, 4.4vw, 3.5rem); line-height: 1.25; word-break: auto-phrase; }
+
+.kit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.kit-card { display: flex; flex-direction: column; padding: 28px; background: var(--wash); border-top: 4px solid var(--teal); }
+.kit-card h3 { margin: 18px 0 8px; font-size: 1.18rem; }
+.kit-card p { margin: 0 0 18px; color: var(--ink-soft); }
+.kit-card .file-meta { margin: auto 0 12px; color: var(--ink-soft); font-size: .78rem; }
+.kit-card .button { color: var(--navy); border-color: var(--navy); }
+.kit-card .button:hover { color: #fff; background: var(--navy); }
+
+.light-table table { font-size: .86rem; }
+.light-table th, .light-table td { border: 1px solid var(--line); }
+.light-table th { color: var(--ink); background: var(--wash); font-size: .76rem; }
+.light-table td:first-child { color: var(--teal); font-weight: 800; }
+.light-table tr.stage-row td { color: var(--navy); background: var(--teal-light); font-weight: 800; letter-spacing: .04em; }
+.badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .72rem; font-weight: 800; white-space: nowrap; }
+.badge.must { color: #fff; background: var(--navy); }
+.badge.should { color: #173f9b; background: #e7edff; }
+.ref-id { display: block; margin-top: 6px; color: var(--ink-soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .7rem; }
+
+.table-tools { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin: 0 0 16px; }
+.table-tools label { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; cursor: pointer; }
+.table-tools input { width: 18px; height: 18px; accent-color: var(--teal); }
+.table-count { color: var(--ink-soft); font-size: .84rem; }
+.load-error { padding: 16px 18px; color: #6d2b00; background: #fff1e6; border-left: 4px solid #c2410c; }
+
+.clause-box { position: relative; }
+.clause-text { max-height: 560px; overflow: auto; margin: 0; padding: 26px 28px; color: var(--ink); background: var(--wash); border: 1px solid var(--line); border-left: 4px solid var(--blue); font-family: inherit; font-size: .92rem; line-height: 1.9; white-space: pre-wrap; }
+.copy-button { position: absolute; top: 12px; right: 14px; min-height: 36px; padding: 6px 14px; color: #fff; background: var(--navy); border: 0; border-radius: 4px; font-weight: 800; cursor: pointer; }
+.copy-button:focus-visible, .button:focus-visible, summary:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+
+.ledger-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; padding: 0; margin: 0; list-style: none; border-top: 1px solid var(--line); }
+.ledger-cols li { padding: 12px 4px; border-bottom: 1px solid var(--line); }
+.ledger-cols strong { display: block; }
+.ledger-cols span { color: var(--ink-soft); font-size: .9rem; }
+
+@media (max-width: 900px) {
+  .kit-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 760px) {
+  .light-table table, .light-table tbody, .light-table tr, .light-table td { display: block; width: 100%; }
+  .light-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+  .light-table tbody { display: grid; gap: 12px; }
+  .light-table tr { border: 1px solid var(--line); }
+  .light-table td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--line); white-space: normal; }
+  .light-table td:last-child { border-bottom: 0; }
+  .light-table td::before { content: attr(data-label); color: var(--ink-soft); font-size: .7rem; font-weight: 800; }
+  .light-table tr.stage-row td { display: block; }
+  .light-table tr.stage-row td::before { content: none; }
+  .ledger-cols { grid-template-columns: 1fr; }
+  .clause-text { padding: 56px 18px 20px; }
+}
+
+@media print {
+  .clause-text { max-height: none; overflow: visible; }
+  .copy-button, .table-tools { display: none !important; }
+  .kit-card { break-inside: avoid; }
+  .light-table th, .light-table td { padding: 7px; }
+  .light-table tr { break-inside: avoid; }
+}

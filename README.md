@@ -10,6 +10,8 @@ AIで作ったアプリや業務システムについて、**何を基準に、�
 
 > English: Evidence-backed technical audit workflow for AI-built software. It maps versioned requirements to tests, evidence, findings, limitations, and release approvals.
 
+> **発注者の方へ:** 生成AIを使って作られたシステムを何を見て検収するか、契約に入れる条項例・検収チェック表・未検証事項の台帳を無料で配っています(Claude Code は不要)。→ **[発注者向け検収キット](https://goonobu-dot.github.io/ai-audit-skill/buyer/)**
+
 **[詳しい日本語マニュアル](https://goonobu-dot.github.io/ai-audit-skill/)** · **[企業向け営業説明資料](https://goonobu-dot.github.io/ai-audit-skill/client-security-assurance.html)** · **[5分で始める](https://goonobu-dot.github.io/ai-audit-skill/getting-started.html)** · **[副業・受託での使い方](https://goonobu-dot.github.io/ai-audit-skill/freelance-playbook.html)** · **[監査内容の詳しい備考](https://goonobu-dot.github.io/ai-audit-skill/audit-notes.html)**
 
 役に立った場合は、リポジトリ右上の **Star** で応援してください。実際の案件で不足した検査や分かりにくい点は、個人情報・顧客情報・秘密情報を除いて[Issue](https://github.com/goonobu-dot/ai-audit-skill/issues)へ共有してください。
